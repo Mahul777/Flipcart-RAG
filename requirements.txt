@@ -1,0 +1,22 @@
+# requirements.txt
+#--------------------------
+# It handles the logic, prompt templates, and workflow of your AI app.
+langchain
+# To connect to DataStax Astra DB. This is Vector Database where you store document embeddings.
+langchain-astradb
+# To turn text into embeddings.
+langchain-huggingface
+# To use the Llama/Groq model.
+langchain-groq
+# To use community models and integrations.
+langchain-community
+# To load and process datasets.
+datasets
+# To read PDF files.
+pypdf
+# To load environment variables from a .env file.
+python-dotenv
+# To handle data in tabular form.
+pandas
+# To create a web server.
+flask
