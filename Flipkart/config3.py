@@ -1,5 +1,6 @@
 # Flipkart\config3.py
-#---------------------------
+#------------------------------
+# This code is responsible for loading the environment variables from the .env file
 
 from dotenv import load_dotenv
 load_dotenv()

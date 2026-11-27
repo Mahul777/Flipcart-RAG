@@ -12,5 +12,6 @@ Requires-Dist: pypdf
 Requires-Dist: python-dotenv
 Requires-Dist: pandas
 Requires-Dist: flask
+Requires-Dist: sentence-transformers
 Dynamic: author
 Dynamic: requires-dist

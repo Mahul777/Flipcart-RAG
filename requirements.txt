@@ -20,3 +20,5 @@ python-dotenv
 pandas
 # To create a web server.
 flask
+# To install sentence transformers
+sentence-transformers
