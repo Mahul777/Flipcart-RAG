@@ -9,6 +9,7 @@ Flipkart/__init__.py
 Flipkart/config3.py
 Flipkart/data_converter4.py
 Flipkart/data_ingestion5.py
+Flipkart/rag_chain6.py
 utilis/__init__.py
 utilis/custom_expection_3.py
 utilis/logger_2.py
