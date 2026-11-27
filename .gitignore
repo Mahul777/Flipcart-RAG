@@ -1,3 +1,4 @@
-.env
+.env/
 venv/
-notepad.txt
+notepad.txt/
+.env
