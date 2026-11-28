@@ -17,4 +17,4 @@ class Config:
     # embedding model from HuggingFace
     EMBEDDING_MODEL = "BAAI/bge-base-en-v1.5"
     # RAG model/LLM from Groq
-    RAG_MODEL = "llama-3.1-8b-instant"
+    RAG_MODEL = "openai/gpt-oss-20b"

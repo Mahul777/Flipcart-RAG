@@ -22,3 +22,5 @@ pandas
 flask
 # To install sentence transformers
 sentence-transformers
+# For monitoring and metrics
+prometheus-client

@@ -1,461 +1,146 @@
- 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Chatbot</title>
 
-    <title>Flipkart AI - Smart Shopping Assistant</title>
+    <!-- Bootstrap CSS for styling -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #f4f7fa;
+        }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        .chat {
+            height: 500px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+        .msg_card_body {
+            height: 400px;
+            overflow-y: scroll;
+        }
+
+        .user_img_msg {
+            width: 35px;
+            height: 35px;
+        }
+
+        .msg_cotainer {
+            background-color: #e5e5e5;
+            border-radius: 10px;
+            padding: 10px;
+            max-width: 70%;
+        }
+
+        .msg_cotainer_send {
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 10px;
+            padding: 10px;
+            max-width: 70%;
+        }
+
+        .msg_time {
+            font-size: 0.8rem;
+            color: #8a8a8a;
+        }
+
+        .msg_time_send {
+            font-size: 0.8rem;
+            color: #ffffff;
+        }
+
+        .input-group-append {
+            background-color: #0d6efd;
+            border-radius: 5px;
+        }
+
+        .send_btn {
+            color: white;
+            font-size: 20px;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="container-fluid h-100">
+        <div class="row justify-content-center h-100">
+            <div class="col-md-8 col-xl-6 chat">
+                <div class="card">
+                    <div class="card-header msg_head">
+                        <div class="d-flex bd-highlight">
+                            <div class="img_cont">
+                                <img src="https://static.vecteezy.com/system/resources/previews/016/017/018/non_2x/ecommerce-icon-free-png.png"
+                                    class="rounded-circle user_img">
+                                <span class="online_icon"></span>
+                            </div>
+                            <div class="user_info">
+                                <span>Flipkart Chatbot</span>
+                                <p>Ask me anything!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="messageFormeight" class="card-body msg_card_body">
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
+                        <!-- Chat messages will be appended here -->
 
-        <div class="nav-container">
-
-            <div class="logo">
-                <span class="logo-text">Flipkart</span>
-                <span class="logo-ai">AI</span>
-                <span class="logo-icon">✦</span>
+                    </div>
+                    <div class="card-footer">
+                        <form id="messageArea" class="input-group">
+                            <input type="text" id="text" name="msg" placeholder="Type your message..." autocomplete="off"
+                                class="form-control type_msg" required />
+                            <div class="input-group-append">
+                                <button type="submit" id="send" class="input-group-text send_btn"><i
+                                        class="fas fa-location-arrow"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
-
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#features">Features</a>
-                <a href="#assistant">AI Assistant</a>
-            </div>
-
-            <div class="nav-status">
-                <span class="status-dot"></span>
-                AI Assistant Online
-            </div>
-
         </div>
+    </div>
 
-    </nav>
-
-
-    <!-- Main Hero Section -->
-    <main id="home">
-
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <div class="hero-badge">
-                    <span>✦</span>
-                    Powered by Retrieval Augmented Generation
-                </div>
-
-                <h1>
-                    Your Personal
-                    <span>AI Shopping</span>
-                    Assistant
-                </h1>
-
-                <p class="hero-description">
-                    Discover products, compare prices, and get intelligent
-                    recommendations. Simply ask a question and let AI
-                    find the right products for you.
-                </p>
-
-                <a href="#assistant" class="hero-button">
-                    Start Shopping
-                    <span>→</span>
-                </a>
-
-            </div>
-
-            <div class="hero-visual">
-
-                <div class="visual-card visual-card-main">
-
-                    <div class="visual-icon">🛍️</div>
-
-                    <h3>Smart Shopping</h3>
-
-                    <p>
-                        Find products using natural language queries.
-                    </p>
-
-                    <div class="visual-tag">
-                        AI Powered
-                    </div>
-
-                </div>
-
-                <div class="floating-card floating-card-top">
-                    ✨ Intelligent Search
-                </div>
-
-                <div class="floating-card floating-card-bottom">
-                    🎯 Personalized Recommendations
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Features Section -->
-        <section class="features" id="features">
-
-            <div class="section-heading">
-
-                <span class="section-label">WHAT WE OFFER</span>
-
-                <h2>Smarter Shopping Starts Here</h2>
-
-                <p>
-                    Experience a new way of discovering products with AI.
-                </p>
-
-            </div>
-
-            <div class="feature-grid">
-
-                <div class="feature-card">
-                    <div class="feature-icon blue">🔍</div>
-                    <h3>Smart Product Search</h3>
-                    <p>
-                        Search for products using simple natural language
-                        instead of complicated keywords.
-                    </p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon purple">🧠</div>
-                    <h3>AI-Powered Answers</h3>
-                    <p>
-                        Get contextual answers generated using
-                        Retrieval Augmented Generation.
-                    </p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon yellow">⭐</div>
-                    <h3>Product Recommendations</h3>
-                    <p>
-                        Discover relevant products based on your
-                        requirements and preferences.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- AI Assistant Section -->
-        <section class="assistant-section" id="assistant">
-
-            <div class="section-heading">
-
-                <span class="section-label">AI SHOPPING ASSISTANT</span>
-
-                <h2>Ask Anything About Products</h2>
-
-                <p>
-                    Tell us what you are looking for.
-                    Our AI assistant will help you find it.
-                </p>
-
-            </div>
-
-
-            <div class="chat-container">
-
-                <!-- Chat Header -->
-                <div class="chat-header">
-
-                    <div class="chat-profile">
-
-                        <div class="bot-avatar">✦</div>
-
-                        <div>
-                            <h3>Flipkart AI Assistant</h3>
-                            <span>
-                                <span class="status-dot"></span>
-                                Ready to help you
-                            </span>
-                        </div>
-
-                    </div>
-
-                    <div class="powered-by">
-                        RAG ENGINE
-                    </div>
-
-                </div>
-
-
-                <!-- Chat Messages -->
-                <div class="chat-body" id="chatBody">
-
-                    <div class="message bot-message">
-
-                        <div class="message-avatar">✦</div>
-
-                        <div class="message-content">
-
-                            <div class="message-name">
-                                AI Assistant
-                            </div>
-
-                            <div class="message-bubble">
-                                Hello! 👋 Welcome to Flipkart AI.
-
-                                <br><br>
-
-                                I can help you discover products,
-                                compare specifications, and find
-                                products that match your needs.
-
-                                <br><br>
-
-                                What are you looking for today?
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    {% if query %}
-
-                    <div class="message user-message">
-
-                        <div class="message-content">
-
-                            <div class="message-name">You</div>
-
-                            <div class="message-bubble">
-                                {{ query }}
-                            </div>
-
-                        </div>
-
-                        <div class="message-avatar user-avatar">👤</div>
-
-                    </div>
-
-                    {% endif %}
-
-
-                    {% if answer %}
-
-                    <div class="message bot-message">
-
-                        <div class="message-avatar">✦</div>
-
-                        <div class="message-content">
-
-                            <div class="message-name">
-                                AI Assistant
-                            </div>
-
-                            <div class="message-bubble ai-response">
-                                {{ answer }}
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    {% endif %}
-
-
-                    {% if error %}
-
-                    <div class="error-message">
-                        {{ error }}
-                    </div>
-
-                    {% endif %}
-
-                </div>
-
-
-                <!-- Product Recommendations -->
-                {% if products %}
-
-                <div class="recommendations">
-
-                    <div class="recommendation-heading">
-                        <h3>Recommended Products</h3>
-                        <span>Based on your query</span>
-                    </div>
-
-                    <div class="product-grid">
-
-                        {% for product in products %}
-
-                        <div class="product-card">
-
-                            {% if product.image %}
-                            <img
-                                src="{{ product.image }}"
-                                alt="{{ product.name }}"
-                                class="product-image"
-                                loading="lazy"
-                            >
-                            {% else %}
-                            <div class="product-placeholder">📦</div>
-                            {% endif %}
-
-                            <div class="product-info">
-
-                                <h4>
-                                    {{ product.name }}
-                                </h4>
-
-                                {% if product.price %}
-                                <div class="product-price">
-                                    {{ product.price }}
-                                </div>
-                                {% endif %}
-
-                                {% if product.rating %}
-                                <div class="product-rating">
-                                    ⭐ {{ product.rating }}
-                                </div>
-                                {% endif %}
-
-                                {% if product.description %}
-                                <p>
-                                    {{ product.description }}
-                                </p>
-                                {% endif %}
-
-                                {% if product.url %}
-                                <a href="{{ product.url }}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="product-button">
-                                    View Product →
-                                </a>
-                                {% endif %}
-
-                            </div>
-
-                        </div>
-
-                        {% endfor %}
-
-                    </div>
-
-                </div>
-
-                {% endif %}
-
-
-                <!-- Suggested Questions -->
-                <div class="suggestions">
-
-                    <span>Try asking:</span>
-
-                    <div class="suggestion-list">
-
-                        <button type="button"
-                                onclick="askQuestion('Suggest the best smartphone under 20000')">
-                            📱 Best smartphones under ₹20,000
-                        </button>
-
-                        <button type="button"
-                                onclick="askQuestion('Suggest a good laptop for students')">
-                            💻 Best laptops for students
-                        </button>
-
-                        <button type="button"
-                                onclick="askQuestion('Compare wireless headphones')">
-                            🎧 Compare headphones
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Chat Input -->
-                <form action="/" method="POST" class="chat-form">
-
-                    <div class="input-wrapper">
-
-                        <input
-                            type="text"
-                            name="query"
-                            id="userQuery"
-                            placeholder="Ask me anything about products..."
-                            autocomplete="off"
-                            required
-                        >
-
-                        <button type="submit" class="send-button"
-                                aria-label="Send message">
-                            <span>➤</span>
-                        </button>
-
-                    </div>
-
-                    <p class="input-note">
-                        ✦ AI-generated responses may not always be accurate.
-                        Please verify product details before purchasing.
-                    </p>
-
-                </form>
-
-            </div>
-
-        </section>
-
-
-        <!-- Footer -->
-        <footer class="footer">
-
-            <div class="footer-logo">
-                Flipkart <span>AI</span>
-            </div>
-
-            <p>
-                Intelligent Product Recommendations Powered by RAG.
-            </p>
-
-            <div class="footer-bottom">
-                © 2026 Flipkart AI Assistant. Built with Flask and AI.
-            </div>
-
-        </footer>
-
-    </main>
-
-
-    <!-- JavaScript -->
     <script>
+        $(document).ready(function () {
+            // Handle form submission for user input
+            $("#messageArea").on("submit", function (event) {
+                const date = new Date();
+                const hour = date.getHours();
+                const minute = date.getMinutes();
+                const str_time = hour + ":" + minute;
+                var rawText = $("#text").val();
 
-        function askQuestion(question) {
-            const input = document.getElementById("userQuery");
-            input.value = question;
-            input.focus();
-        }
+                // Append user message to chat window
+                var userHtml = '<div class="d-flex justify-content-end mb-4"><div class="msg_cotainer_send">' + rawText + 
+                    '<span class="msg_time_send">' + str_time + '</span></div><div class="img_cont_msg"><img src="https://i.ibb.co/d5b84Xw/Untitled-design.png" class="rounded-circle user_img_msg"></div></div>';
+                $("#text").val(""); // Clear the input field
+                $("#messageFormeight").append(userHtml);
 
-        // Scroll to the latest response after form submission.
-        window.addEventListener("load", function () {
-            const chatBody = document.getElementById("chatBody");
-            chatBody.scrollTop = chatBody.scrollHeight;
+                // Send user message to the Flask backend via AJAX
+                $.ajax({
+                    data: {
+                        msg: rawText,
+                    },
+                    type: "POST",
+                    url: "/get", // Call the '/get' route to get a response from Flask
+                }).done(function (data) {
+                    // Append chatbot's response to chat window
+                    var botHtml = '<div class="d-flex justify-content-start mb-4"><div class="img_cont_msg"><img src="https://static.vecteezy.com/system/resources/previews/016/017/018/non_2x/ecommerce-icon-free-png.png" class="rounded-circle user_img_msg"></div><div class="msg_cotainer">' + data + '<span class="msg_time">' + str_time + '</span></div></div>';
+                    $("#messageFormeight").append($.parseHTML(botHtml));
+                });
+
+                event.preventDefault(); // Prevent the page from reloading
+            });
         });
-
     </script>
 
 </body>
+
 </html>

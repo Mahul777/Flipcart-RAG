@@ -13,5 +13,6 @@ Requires-Dist: python-dotenv
 Requires-Dist: pandas
 Requires-Dist: flask
 Requires-Dist: sentence-transformers
+Requires-Dist: prometheus-client
 Dynamic: author
 Dynamic: requires-dist
