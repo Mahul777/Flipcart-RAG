@@ -1,3 +1,4 @@
 python -m pip install -e .
 https://astra.datastax.com/org/69242f00-4a53-4263-9ea8-740f908b7108/database/298799fe-ec36-4f48-802b-9ac217023049
 https://astra.datastax.com/org/69242f00-4a53-4263-9ea8-740f908b7108/database/298799fe-ec36-4f48-802b-9ac217023049/data-explorer
+https://github.com/Mahul777/Flipcart-RAG
